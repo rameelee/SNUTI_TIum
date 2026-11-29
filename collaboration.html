@@ -33,35 +33,16 @@
             display: inline-block; padding: 5px 12px; background: #E8F5E9; 
             color: var(--primary-color); font-size: 0.8rem; border-radius: 20px; font-weight: bold;
         }
-        .archive-heading { margin-bottom: 12px; color: var(--primary-color); font-size: 1.4rem; }
-        .archive-intro { margin-bottom: 20px; }
-        .activity-date { flex: 0 0 8.5rem; }
-        @media (max-width: 600px) {
-            .container { margin-top: 30px; }
-            .activity-item { flex-direction: column; gap: 12px; padding: 20px; }
-            .activity-date { flex: none; text-align: left; border-right: 0; padding-right: 0; }
-        }
     </style>
 </head>
 <body>
 
     <header class="page-header">
-        <a href="activities.html" class="back-btn" aria-label="활동 소개로 돌아가기">←</a>
+        <a href="activities.html" class="back-btn">←</a>
         <h1 class="page-title">대외교류 아카이브</h1>
     </header>
 
-    <main class="container">
-        <h2 class="archive-heading">주요 교류 기록</h2>
-
-        <article class="activity-item" id="nasrt-online">
-            <time class="activity-date" datetime="2026-02-22">2026. 02. 22.</time>
-            <div class="activity-content">
-                <h3>제19회 Northeast Asia Student Round Table 온라인 세션</h3>
-                <p>동북아 대학생이 참여하는 학술·문화 교류 프로그램의 온라인 세션을 진행했습니다.</p>
-                <span class="tag">국제교류</span> <span class="tag">온라인 세션</span>
-            </div>
-        </article>
-
+    <div class="container">
         <div class="activity-item">
             <div class="activity-date">2025. 11. 23.</div>
             <div class="activity-content">
@@ -94,7 +75,16 @@
                 <span class="tag">행사</span>
             </div>
         </div>
-    </main>
+
+        <div class="activity-item" id="nasrt-online">
+            <div class="activity-date">2026. 02. 22.</div>
+            <div class="activity-content">
+                <h3>제19회 Northeast Asia Student Round Table 온라인 세션</h3>
+                <p>동북아 대학생이 참여하는 학술·문화 교류 프로그램의 온라인 세션을 진행했습니다.</p>
+                <span class="tag">국제교류</span> <span class="tag">온라인 세션</span>
+            </div>
+        </div>
+    </div>
 
 </body>
 
