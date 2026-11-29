@@ -4,7 +4,11 @@
     <link rel="icon" type="image/png" href="0A.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TI:um - SNUTI Honor Society</title>
+    <title>티:움 (TI:um) | 서울대학교 첨단융합학부 학생 학술공동체</title>
+    <meta name="description" content="서울대학교 첨단융합학부 학생 주도 학술공동체 티:움의 활동 기록, 모집 공지, 구성원을 만나보세요.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="티:움 (TI:um) | SNUTI Honor Society">
+    <meta property="og:description" content="서울대학교 첨단융합학부 학생 주도 학술공동체 티:움의 활동과 소식을 만나보세요.">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
     <style>
 
@@ -66,7 +70,8 @@
 		}
 		
 		/* 마우스 올렸을 때 보이기 */
-		nav ul li:hover .dropdown-menu {
+		nav ul li:hover .dropdown-menu,
+		nav ul li:focus-within .dropdown-menu {
 		    display: block;
 		}
 		
@@ -93,7 +98,7 @@
 		}
 
 	    /* 헤더 스타일 */
-        main-header {
+        .site-header {
 			display: flex; justify-content: space-between; align-items: center;
             padding: 15px 5%; background: white; 
             border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 1000;}
@@ -111,7 +116,7 @@
         /* 3. 히어로 섹션: 배경을 깨끗한 흰색으로 변경 */
 	.hero {
             background-color: white;
-            height: 100vh; /* 화면 꽉 차게 */
+            min-height: clamp(25rem, 66svh, 41rem);
             display: flex; 
             flex-direction: column;
             justify-content: center; 
@@ -340,16 +345,79 @@
 	    .btn { padding: 12px 30px; font-size: 1rem; }
 	}
 		
+        .site-header nav > ul { gap: clamp(14px, 3vw, 40px); }
+        .site-header nav > ul > li > a { display: block; padding: 8px 0; }
+        .hero > :not(.hero-logo-img) { position: relative; z-index: 2; }
+        .hero-subtitle { color: var(--primary-color); }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-outline {
+            color: var(--primary-color);
+            background: white;
+            border-color: var(--primary-color);
+        }
+        .btn-outline:hover { color: white; background: var(--primary-color); }
+        .updates { padding-top: 36px; padding-bottom: 44px; }
+        .updates h2 { color: var(--primary-color); font-size: clamp(1.45rem, 3vw, 2rem); }
+        .updates-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+        .updates-grid a {
+            display: grid;
+            align-content: start;
+            gap: 6px;
+            height: 100%;
+            padding: 20px;
+            border: 1px solid #dce7df;
+            border-radius: 14px;
+            background: #f7faf7;
+        }
+        .updates-grid a:hover,
+        .updates-grid a:focus-visible { border-color: var(--primary-color); }
+        .updates-grid span { color: var(--primary-color); font-size: 0.9rem; font-weight: 650; }
+        .updates-grid p { color: var(--text-light); font-size: 0.95rem; }
+        main [id], #contact { scroll-margin-top: 9rem; }
+        a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 4px; }
+        footer a:focus-visible { outline-color: white; }
+        .contact-link { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .site-header { flex-wrap: wrap; gap: 4px 16px; }
+            .site-header nav { flex: 1 0 100%; }
+            .site-header nav > ul { gap: 0 16px; justify-content: flex-start; }
+            .site-header nav > ul > li > a { padding: 10px 0; }
+            .site-header .dropdown-menu { left: 0; transform: none; }
+            .activities-container { flex-direction: column; }
+            .about-img, .activities-img {
+                flex: none;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 16 / 10;
+            }
+            .updates-grid { grid-template-columns: 1fr; gap: 10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-logo-img { animation: none; opacity: 0.2; }
+            .slide { transition: none; }
+        }
     </style>
 </head>
 <body>
 
-    <main-header>
+    <header class="site-header">
 		<a href="index.html" class="logo-link">
 	<img src="한글4A.png" alt="TI:um Logo" class="logo-img">
         </a>
 
-        <nav>
+        <nav aria-label="주 메뉴">
 		    <ul>
 		        <li>
 		            <a href="about.html">About</a>
@@ -370,16 +438,49 @@
     				</ul>
 				</li>
 		        <li><a href="members.html">Members</a></li>
-		        <li><a href="index.html#contact">Contact</a></li>
-		</nav>
-	</main-header>
+		        <li><a href="#contact">문의</a></li>
+                <li><a href="#updates">소식</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main>
     <section class="hero">
-    	<img src="0A.png" alt="TI:um Logo" class="hero-logo-img">
+    	<img src="0A.png" alt="" class="hero-logo-img">
         <div class="hero-subtitle">SNUTI Honor Society</div>
         <h1>가능성의 싹을 틔우다<br>티:움 (TI:um)</h1>
         <p>서울대학교 첨단융합학부 학생 주도 학술공동체,<br>우리는 경계를 넘어 새로운 가치를 창조합니다.</p>
-        <a href="#about" class="btn">TI:um 알아보기</a>
+        <div class="hero-actions">
+            <a href="#updates" class="btn">소식과 활동 보기</a>
+            <a href="#about" class="btn btn-outline">티:움 알아보기</a>
+        </div>
+    </section>
+
+    <section id="updates" class="updates" aria-labelledby="updates-title">
+        <h2 id="updates-title">소식과 활동</h2>
+        <ul class="updates-grid">
+            <li>
+                <a href="https://snuti.snu.ac.kr/">
+                    <span>첨단융합학부 알림마당</span>
+                    <strong>티:움 모집·공지</strong>
+                    <p>학부 홈페이지에서 공식 공고를 확인할 수 있어요.</p>
+                </a>
+            </li>
+            <li>
+                <a href="academic.html">
+                    <span>학술나눔</span>
+                    <strong>정기 학술 세미나와 활동 공유회</strong>
+                    <p>구성원이 직접 발표하고 프로젝트 성과를 나눕니다.</p>
+                </a>
+            </li>
+            <li>
+                <a href="collaboration.html">
+                    <span>대외교류</span>
+                    <strong>KODAMA와 연합 세미나</strong>
+                    <p>국제 교류와 다른 학생 단체와의 협업을 기록합니다.</p>
+                </a>
+            </li>
+        </ul>
     </section>
 
     <section id="about">
@@ -405,15 +506,15 @@
     <section id="activities">
         <div class="section-header">
             <h2>Activity Archives</h2>
-            <p>아이콘을 클릭하면 세부 활동 내역을 확인할 수 있습니다.</p>
+            <p>학술나눔과 대외교류 활동 기록을 살펴보세요.</p>
         </div>
 		<div class="activities-container">
 		<div class="activities-img slideshow">
-		    <img src="정기세미나.jpg" class="slide active">
-		    <img src="활동공유회1.jpg" class="slide">
-			<img src="활동공유회2.jpg" class="slide">
-			<img src="글립교류.jpg" class="slide">
-			<img src="SRT.png" class="slide">
+		    <img src="정기세미나.jpg" alt="" loading="lazy" decoding="async" class="slide active">
+		    <img src="활동공유회1.jpg" alt="" loading="lazy" decoding="async" class="slide">
+			<img src="활동공유회2.jpg" alt="" loading="lazy" decoding="async" class="slide">
+			<img src="글립교류.jpg" alt="" loading="lazy" decoding="async" class="slide">
+			<img src="SRT.png" alt="" loading="lazy" decoding="async" class="slide">
 		</div>
             <div class="activities-text">
                 <h2>Activities of TI:um</h2>
@@ -455,12 +556,14 @@
     </section>
 
 
+    </main>
+
     <footer id="contact">
 	    <div class="footer-content">
 	        <div>
 	            <strong>TI:um | Student Honor Society at SNUTI</strong>
 	            <p>서울대학교 첨단융합학부 학생 주도 학술공동체 티:움</p>
-	            <p>문의: snuti.tium@gmail.com</p>
+	            <p>문의 <a class="contact-link" href="mailto:snuti.tium@gmail.com">snuti.tium@gmail.com</a></p>
 	        </div>
 	
 	        <div class="social-icons">
@@ -499,7 +602,9 @@
 	
 	}
 	
-	setInterval(nextSlide, 4000); // change every 4 seconds
+	if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	    setInterval(nextSlide, 4000);
+	}
 	
 	</script>
 </body>
